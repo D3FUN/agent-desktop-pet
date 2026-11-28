@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      { "hooks": [ { "type": "command", "command": "$HOME/.claude-pet/hook.sh wait codex" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "$HOME/.claude-pet/hook.sh clear codex" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "$HOME/.claude-pet/hook.sh clear codex" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "$HOME/.claude-pet/hook.sh clear codex" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "$HOME/.claude-pet/hook.sh clear codex" } ] }
+    ]
+  }
+}

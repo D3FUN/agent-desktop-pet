@@ -1,0 +1,44 @@
+name: Ubuntu GNOME extension
+
+'on':
+  push:
+    paths:
+      - linux/gnome-extension/**
+      - .github/workflows/ubuntu-gnome.yml
+  pull_request:
+    paths:
+      - linux/gnome-extension/**
+      - .github/workflows/ubuntu-gnome.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-26.04
+    container: ubuntu:26.04
+    steps:
+      - name: Install GJS and packaging tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git gjs unzip zip
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test physics and synthetic JSONL
+        env:
+          G_DEBUG: fatal-warnings
+        run: |
+          gjs -m linux/gnome-extension/tests/core.js
+          gjs -m linux/gnome-extension/tests/gio.js
+      - name: Build and verify ZIP
+        run: |
+          ./linux/gnome-extension/build-zip.sh
+          unzip -t build/ubuntu-gnome/*.shell-extension.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: claude-pet-gnome-shell-50
+          path: build/ubuntu-gnome/*.shell-extension.zip
+          if-no-files-found: error
+          compression-level: 0

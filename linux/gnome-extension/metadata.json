@@ -1,0 +1,7 @@
+{
+  "uuid": "claude-pet@agent-desktop-pet.local",
+  "name": "Agent Desktop Pet",
+  "description": "Пиксельный питомец и локальная активность Claude Code и Codex",
+  "shell-version": ["50"],
+  "version": 1
+}
